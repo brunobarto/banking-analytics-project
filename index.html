@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Banking Transaction Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <svg id="gears" viewBox="0 0 220 140" width="220" height="140">
+      <defs>
+        <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f4f4f4"/>
+          <stop offset="35%" stop-color="#9a9a9a"/>
+          <stop offset="55%" stop-color="#e2e2e2"/>
+          <stop offset="100%" stop-color="#5c5c5c"/>
+        </linearGradient>
+      </defs>
+      <g id="gearA"><path fill="url(#metal)" fill-rule="evenodd" stroke="#333" stroke-width="1"/></g>
+      <g id="gearB"><path fill="url(#metal)" fill-rule="evenodd" stroke="#333" stroke-width="1"/></g>
+    </svg>
+    <div class="load-bar"><div class="load-fill" id="loadFill"></div></div>
+    <div class="load-pct" id="loadPct">0%</div>
+  </div>
+
+  <canvas id="terrain"></canvas>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="logo">PORTFOLIO<span> BANK ANALYTICS PROJECT </span></div>
+    <div class="controls">
+      <div class="swatches" id="swatches">
+        <button data-c="#00d4a6" style="--c:#00d4a6" aria-label="Teal accent"></button>
+        <button data-c="#3d7bff" style="--c:#3d7bff" aria-label="Blue accent"></button>
+        <button data-c="#ff5c39" style="--c:#ff5c39" aria-label="Orange accent"></button>
+        <button data-c="#b46bff" style="--c:#b46bff" aria-label="Violet accent"></button>
+        <button data-c="#f5c400" style="--c:#f5c400" aria-label="Gold accent"></button>
+      </div>
+      <button class="theme-switch" id="themeSwitch" aria-label="Toggle theme">
+        <span class="knob">
+          <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><g stroke-width="2" stroke-linecap="round"><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/><line x1="17.6" y1="17.6" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6.4" y2="17.6"/><line x1="17.6" y1="6.4" x2="19.4" y2="4.6"/></g></svg>
+          <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow reveal">Transaction Monitoring · Q4 2026</p>
+      <h1 class="reveal">Banking Analytics<br/><span>Dashboard</span></h1>
+      <p class="lead reveal">Volumes, payment trends, customer activity, failures and suspicious transfers — one view for operations and risk teams.</p>
+      <div class="scroll-cue reveal"><span></span>Scroll</div>
+    </section>
+
+    <!-- KPIs -->
+    <section class="kpis">
+      <div class="kpi reveal"><small>Transaction Value · 30D</small><b data-count="1.42" data-dec="2" data-pre="€" data-suf="B">0</b><em class="up">▲ 6.8%</em></div>
+      <div class="kpi reveal"><small>Transactions · 30D</small><b data-count="6.14" data-dec="2" data-suf="M">0</b><em class="up">▲ 4.1%</em></div>
+      <div class="kpi reveal"><small>Failure Rate</small><b data-count="2.3" data-dec="1" data-suf="%">0</b><em class="down">▼ 0.4 pts</em></div>
+      <div class="kpi reveal"><small>Flagged Transfers</small><b data-count="184" data-dec="0">0</b><em class="warn">27 open</em></div>
+    </section>
+
+    <!-- 01 VOLUME -->
+    <section class="panel reveal">
+      <div class="panel-head">
+        <div><span class="step">01</span><h2>Transaction Volume</h2></div>
+        <div class="tools">
+          <div class="seg" id="rangeSeg"><button data-r="7">7D</button><button data-r="30" class="on">30D</button></div>
+          <button class="info" data-step="1">i</button>
+        </div>
+      </div>
+      <div class="chart-box tall"><canvas id="volChart"></canvas></div>
+    </section>
+
+    <div class="grid2">
+      <!-- 02 PAYMENTS -->
+      <section class="panel reveal">
+        <div class="panel-head">
+          <div><span class="step">02</span><h2>Payment Mix</h2></div>
+          <button class="info" data-step="2">i</button>
+        </div>
+        <div class="chart-box"><canvas id="payChart"></canvas></div>
+      </section>
+
+      <!-- 03 CUSTOMERS -->
+      <section class="panel reveal">
+        <div class="panel-head">
+          <div><span class="step">03</span><h2>Customer Activity</h2></div>
+          <div class="tools">
+            <div class="seg" id="daySeg"><button data-d="wk" class="on">Weekday</button><button data-d="we">Weekend</button></div>
+            <button class="info" data-step="3">i</button>
+          </div>
+        </div>
+        <div class="chart-box"><canvas id="custChart"></canvas></div>
+      </section>
+    </div>
+
+    <!-- 04 FAILED -->
+    <section class="panel reveal">
+      <div class="panel-head">
+        <div><span class="step">04</span><h2>Failed Transactions</h2></div>
+        <button class="info" data-step="4">i</button>
+      </div>
+      <div class="chart-box"><canvas id="failChart"></canvas></div>
+    </section>
+
+    <!-- 05 SUSPICIOUS -->
+    <section class="panel reveal">
+      <div class="panel-head">
+        <div><span class="step">05</span><h2>Suspicious Transfers</h2></div>
+        <button class="info" data-step="5">i</button>
+      </div>
+      <div class="sus-wrap">
+        <div class="chart-box"><canvas id="susChart"></canvas></div>
+        <ul class="flags" id="flagList"></ul>
+      </div>
+    </section>
+
+    <footer class="reveal">
+      <p>Built with HTML · CSS · JavaScript · Chart.js — data is simulated for demonstration.</p>
+    </footer>
+  </main>
+
+  <!-- POPUP WINDOW -->
+  <div class="modal" id="modal">
+    <div class="window">
+      <div class="win-bar">
+        <span class="dot r" id="closeModal"></span><span class="dot y"></span><span class="dot g"></span>
+        <p id="winTitle">step</p>
+      </div>
+      <div class="win-body">
+        <span class="step big" id="winStep">01</span>
+        <h3 id="winHead"></h3>
+        <p id="winText"></p>
+        <ul id="winList"></ul>
+        <div class="win-nav">
+          <button id="prevStep">← Prev</button>
+          <button id="nextStep">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
